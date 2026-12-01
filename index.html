@@ -4,13 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pierogowy News - Świat Pierogów</title>
+<title>Pierogowy News</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
@@ -22,12 +22,11 @@ body {
 header {
     background: #172b45;
     color: white;
-    padding: 28px 8%;
+    padding: 30px 7%;
 }
 
 header h1 {
     font-size: 34px;
-    letter-spacing: 1px;
 }
 
 header p {
@@ -37,10 +36,10 @@ header p {
 
 nav {
     background: #243d5c;
-    padding: 16px 8%;
+    padding: 16px 7%;
     display: flex;
     flex-wrap: wrap;
-    gap: 25px;
+    gap: 20px;
 }
 
 nav a {
@@ -56,45 +55,18 @@ nav a:hover {
 .ticker {
     background: #d84b35;
     color: white;
-    padding: 13px 8%;
+    padding: 13px 7%;
     font-weight: bold;
 }
 
 .container {
-    max-width: 1150px;
+    max-width: 1100px;
     margin: 30px auto;
     padding: 0 20px;
 }
 
-.hero {
-    background: white;
-    border-radius: 14px;
-    padding: 30px;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 25px;
-    align-items: center;
-}
-
-.hero img {
-    width: 100%;
-    border-radius: 12px;
-}
-
-.hero h2 {
-    font-size: 32px;
-    margin: 15px 0;
-    color: #172b45;
-}
-
-.tag {
-    color: #d84b35;
-    font-weight: bold;
-    font-size: 13px;
-}
-
 section {
-    margin-top: 40px;
+    margin: 40px 0;
 }
 
 .section-title {
@@ -104,16 +76,11 @@ section {
     font-size: 25px;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
 .card {
     background: white;
-    padding: 22px;
+    padding: 23px;
     border-radius: 12px;
+    margin-bottom: 17px;
     box-shadow: 0 3px 12px #172b4510;
 }
 
@@ -122,7 +89,19 @@ section {
     margin-bottom: 12px;
 }
 
-.card p {
+.hero {
+    background: #172b45;
+    color: white;
+    padding: 35px;
+    border-radius: 14px;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero p {
     line-height: 1.7;
 }
 
@@ -131,30 +110,14 @@ section {
     border: 2px solid #f6c77c;
 }
 
-.recipe {
-    background: white;
-    border-radius: 12px;
-    padding: 28px;
-    line-height: 1.9;
-}
-
-.recipe h3 {
-    color: #d84b35;
-    margin: 20px 0 8px;
-}
-
-ul, ol {
-    padding-left: 25px;
-}
-
 button {
     background: #d84b35;
     color: white;
     border: none;
+    padding: 12px 19px;
     border-radius: 7px;
-    padding: 12px 20px;
     cursor: pointer;
-    margin-top: 15px;
+    margin-top: 12px;
     font-weight: bold;
 }
 
@@ -162,26 +125,56 @@ button:hover {
     background: #ad3425;
 }
 
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd3df;
+    border-radius: 7px;
+    margin: 8px 0;
+    font-family: Arial;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.news-item {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+    line-height: 1.7;
+}
+
+.result {
+    margin: 15px 0;
+}
+
+.bar {
+    height: 13px;
+    background: #e4e9f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.fill {
+    height: 100%;
+    background: #d84b35;
+    width: 0%;
+}
+
 footer {
     background: #172b45;
     color: white;
-    text-align: center;
     padding: 30px;
+    text-align: center;
     margin-top: 60px;
 }
 
-@media(max-width: 700px) {
-    .hero {
-        grid-template-columns: 1fr;
-    }
-
-    header h1 {
-        font-size: 26px;
-    }
-
-    .hero h2 {
-        font-size: 25px;
-    }
+@media(max-width:600px) {
+    header h1 { font-size: 26px; }
+    .hero h2 { font-size: 25px; }
 }
 </style>
 </head>
@@ -190,163 +183,119 @@ footer {
 
 <header>
     <h1>🥟 PIEROGOWY NEWS</h1>
-    <p>Najlepszy portal informacyjny o pierogach!</p>
+    <p>Wszystkie najważniejsze wiadomości ze świata pierogów!</p>
 </header>
 
 <nav>
-    <a href="#glowna">Strona główna</a>
+    <a href="#glowna">Główna</a>
     <a href="#wiadomosci">Wiadomości</a>
-    <a href="#ulubione">Moje ulubione</a>
-    <a href="#przepis">Przepis</a>
-    <a href="#ciekawostki">Ciekawostki</a>
+    <a href="#ranking">Ranking</a>
+    <a href="#komentarze">Komentarze</a>
+    <a href="#dodaj">Dodaj artykuł</a>
 </nav>
 
 <div class="ticker">
-    🔴 PILNE: Pierogi z serem na słodko podbijają serca smakoszy!
+    🔴 PILNE: Pierogi z serem na słodko walczą o tytuł najlepszych pierogów!
 </div>
 
 <div class="container">
 
-<!-- STRONA GŁÓWNA -->
-
-<div class="hero" id="glowna">
-    <div>
-        <span class="tag">WIADOMOŚĆ DNIA</span>
-        <h2>Wielka miłość do pierogów!</h2>
+<section id="glowna">
+    <div class="hero">
+        <h2>Witaj w Pierogowy News! 🥟</h2>
         <p>
-        Witamy w Pierogowy News! Znajdziesz tutaj
-        najważniejsze wiadomości, przepisy oraz
-        ciekawostki ze świata pierogów.
+            To portal dla wszystkich miłośników pierogów.
+            Czytaj wiadomości, głosuj na swoje ulubione
+            smaki i dodawaj własne artykuły!
         </p>
     </div>
-
-    <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=800"
-    alt="Pyszne jedzenie">
-</div>
-
-<!-- WIADOMOŚCI -->
+</section>
 
 <section id="wiadomosci">
-    <h2 class="section-title">📰 Najnowsze wiadomości</h2>
+    <h2 class="section-title">📰 Wiadomości</h2>
 
-    <div class="grid">
-        <div class="card">
-            <h3>🥟 Pierogi na słodko zdobywają popularność</h3>
+    <div id="newsList">
+        <div class="card news-item">
+            <h3>🥟 Pierogi z serem podbijają serca!</h3>
             <p>
-            Pierogi z serem, owocami i śmietaną
-            to prawdziwy hit wśród miłośników
-            słodkich smaków.
+                Słodki twaróg i delikatne ciasto to połączenie,
+                któremu trudno się oprzeć.
             </p>
         </div>
 
-        <div class="card">
-            <h3>🏆 Pojedynek smaków</h3>
+        <div class="card news-item">
+            <h3>🏆 Wielki pojedynek smaków!</h3>
             <p>
-            Pierogi ruskie czy pierogi z serem na słodko?
-            Każdy ma swojego faworyta!
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>👨‍🍳 Domowe gotowanie</h3>
-            <p>
-            Coraz więcej osób przygotowuje pierogi
-            samodzielnie w domu.
+                Ruskie, z mięsem czy z serem?
+                Rozpoczynamy głosowanie na najlepsze pierogi!
             </p>
         </div>
     </div>
 </section>
 
-<!-- ULUBIONE -->
+<section id="ranking">
+    <h2 class="section-title">🗳️ Głosowanie na najlepsze pierogi</h2>
 
-<section id="ulubione">
-    <h2 class="section-title">❤️ Moje ulubione pierogi</h2>
+    <div class="card">
+        <p>Wybierz swojego faworyta:</p>
+
+        <select id="voteChoice">
+            <option value="ser">Pierogi z serem na słodko</option>
+            <option value="ruskie">Pierogi ruskie</option>
+            <option value="mieso">Pierogi z mięsem</option>
+            <option value="jagody">Pierogi z jagodami</option>
+            <option value="kapusta">Pierogi z kapustą i grzybami</option>
+        </select>
+
+        <button onclick="vote()">Oddaj głos ❤️</button>
+
+        <p id="voteMessage"></p>
+    </div>
+
+    <div class="card">
+        <h3>📊 Aktualny ranking</h3>
+        <div id="results"></div>
+    </div>
+</section>
+
+<section id="komentarze">
+    <h2 class="section-title">💬 Komentarze czytelników</h2>
+
+    <div class="card">
+        <input id="commentName" placeholder="Twoja nazwa">
+        <textarea id="commentText"
+        placeholder="Napisz, co sądzisz o pierogach..."></textarea>
+
+        <button onclick="addComment()">Dodaj komentarz</button>
+
+        <div id="commentList"></div>
+    </div>
+</section>
+
+<section id="dodaj">
+    <h2 class="section-title">📰 Dodaj własną wiadomość</h2>
+
+    <div class="card">
+        <input id="articleTitle" placeholder="Tytuł artykułu">
+        <textarea id="articleText"
+        placeholder="Treść twojej wiadomości..."></textarea>
+
+        <button onclick="addArticle()">Opublikuj artykuł</button>
+
+        <p id="articleMessage"></p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">❤️ Ulubione pierogi właściciela</h2>
 
     <div class="card favorite">
-        <span class="tag">NUMER 1 W MOIM RANKINGU</span>
-        <h3>🥟 Pierogi z serem na słodko</h3>
+        <h3>🥇 Pierogi z serem na słodko!</h3>
         <p>
-        To moje absolutnie ulubione pierogi!
-        Delikatne ciasto, słodki twaróg i pyszne
-        dodatki sprawiają, że smakują genialnie.
+            Numer jeden w naszym portalu!
+            Delikatne ciasto, słodki twaróg,
+            śmietana i cukier puder.
         </p>
-
-        <p><b>Najlepsze dodatki:</b></p>
-        <ul>
-            <li>Śmietana</li>
-            <li>Cukier puder</li>
-            <li>Cukier waniliowy</li>
-            <li>Świeże owoce</li>
-        </ul>
-    </div>
-</section>
-
-<!-- PRZEPIS -->
-
-<section id="przepis">
-    <h2 class="section-title">👨‍🍳 Przepis krok po kroku</h2>
-
-    <div class="recipe">
-
-        <h3>Składniki na ciasto:</h3>
-        <ul>
-            <li>500 g mąki pszennej</li>
-            <li>250 ml ciepłej wody</li>
-            <li>1 łyżka oleju</li>
-            <li>Szczypta soli</li>
-        </ul>
-
-        <h3>Składniki na słodki farsz:</h3>
-        <ul>
-            <li>400 g twarogu</li>
-            <li>2-3 łyżki cukru</li>
-            <li>1 żółtko</li>
-            <li>Cukier waniliowy</li>
-        </ul>
-
-        <h3>Przygotowanie:</h3>
-        <ol>
-            <li>Wsyp mąkę do dużej miski.</li>
-            <li>Dodaj ciepłą wodę, olej i sól.</li>
-            <li>Wyrób ciasto, aż będzie miękkie i elastyczne.</li>
-            <li>Rozgnieć twaróg widelcem.</li>
-            <li>Dodaj cukier, żółtko i cukier waniliowy.</li>
-            <li>Wymieszaj wszystko na jednolitą masę.</li>
-            <li>Rozwałkuj ciasto na cienki placek.</li>
-            <li>Wytnij kółka przy pomocy szklanki.</li>
-            <li>Nałóż słodki farsz na środek każdego kółka.</li>
-            <li>Dokładnie zlep brzegi pierogów.</li>
-            <li>Gotuj w osolonej wodzie około 2-3 minuty
-            od wypłynięcia.</li>
-            <li>Wyjmij pierogi i dodaj śmietanę oraz cukier puder.</li>
-        </ol>
-
-        <h3>🎉 GOTOWE! SMACZNEGO!</h3>
-        <p>Najlepsze pierogi to oczywiście te z serem na słodko!</p>
-
-    </div>
-</section>
-
-<!-- CIEKAWOSTKI -->
-
-<section id="ciekawostki">
-    <h2 class="section-title">🤓 Ciekawostki o pierogach</h2>
-
-    <div class="grid">
-        <div class="card">
-            <h3>🥟 Różne smaki</h3>
-            <p>Pierogi mogą mieć farsz słodki lub wytrawny.</p>
-        </div>
-
-        <div class="card">
-            <h3>🌍 Popularność</h3>
-            <p>Pierogi są znane i lubiane również poza Polską.</p>
-        </div>
-
-        <div class="card">
-            <h3>❤️ Tradycja</h3>
-            <p>Wiele rodzin ma własne, wyjątkowe przepisy.</p>
-        </div>
     </div>
 </section>
 
@@ -355,8 +304,159 @@ footer {
 <footer>
     <h2>🥟 PIEROGOWY NEWS</h2>
     <p>Portal dla prawdziwych miłośników pierogów.</p>
-    <p>© 2026 | Wszystkie pierogi zjedzone!</p>
+    <p>© 2026 Wszystkie pierogi zjedzone!</p>
 </footer>
+
+<script>
+
+// GŁOSOWANIE
+
+let votes = JSON.parse(
+    localStorage.getItem("pierogiVotes")
+) || {
+    ser: 0,
+    ruskie: 0,
+    mieso: 0,
+    jagody: 0,
+    kapusta: 0
+};
+
+const names = {
+    ser: "Pierogi z serem na słodko",
+    ruskie: "Pierogi ruskie",
+    mieso: "Pierogi z mięsem",
+    jagody: "Pierogi z jagodami",
+    kapusta: "Pierogi z kapustą i grzybami"
+};
+
+function vote() {
+    const choice = document.getElementById("voteChoice").value;
+
+    votes[choice]++;
+
+    localStorage.setItem(
+        "pierogiVotes",
+        JSON.stringify(votes)
+    );
+
+    document.getElementById("voteMessage").textContent =
+        "Dziękujemy za oddanie głosu! ❤️";
+
+    showResults();
+}
+
+function showResults() {
+    const total = Object.values(votes).reduce(
+        (a, b) => a + b, 0
+    );
+
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+
+    Object.keys(votes)
+        .sort((a, b) => votes[b] - votes[a])
+        .forEach(key => {
+            const percent = total
+                ? Math.round(votes[key] / total * 100)
+                : 0;
+
+            results.innerHTML += `
+                <div class="result">
+                    <b>${names[key]}</b>
+                    <p>${votes[key]} głosów (${percent}%)</p>
+                    <div class="bar">
+                        <div class="fill"
+                        style="width:${percent}%"></div>
+                    </div>
+                </div>
+            `;
+        });
+}
+
+// KOMENTARZE
+
+let comments = JSON.parse(
+    localStorage.getItem("pierogiComments")
+) || [];
+
+function showComments() {
+    const list = document.getElementById("commentList");
+    list.innerHTML = "";
+
+    comments.forEach(comment => {
+        const div = document.createElement("div");
+        div.className = "news-item";
+
+        const title = document.createElement("b");
+        title.textContent = comment.name;
+
+        const content = document.createElement("p");
+        content.textContent = comment.text;
+
+        div.append(title, content);
+        list.appendChild(div);
+    });
+}
+
+function addComment() {
+    const name = document.getElementById("commentName").value.trim();
+    const text = document.getElementById("commentText").value.trim();
+
+    if (!name || !text) {
+        alert("Uzupełnij nazwę i komentarz!");
+        return;
+    }
+
+    comments.push({name, text});
+
+    localStorage.setItem(
+        "pierogiComments",
+        JSON.stringify(comments)
+    );
+
+    document.getElementById("commentName").value = "";
+    document.getElementById("commentText").value = "";
+
+    showComments();
+}
+
+// DODAWANIE ARTYKUŁÓW
+
+function addArticle() {
+    const title = document.getElementById("articleTitle").value.trim();
+    const text = document.getElementById("articleText").value.trim();
+
+    if (!title || !text) {
+        alert("Wpisz tytuł i treść artykułu!");
+        return;
+    }
+
+    const article = document.createElement("div");
+    article.className = "card news-item";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+
+    article.append(heading, paragraph);
+
+    document.getElementById("newsList").prepend(article);
+
+    document.getElementById("articleTitle").value = "";
+    document.getElementById("articleText").value = "";
+
+    document.getElementById("articleMessage").textContent =
+        "Artykuł dodany do listy wiadomości! 🥟";
+}
+
+// START
+
+showResults();
+showComments();
+
+</script>
 
 </body>
 </html>
