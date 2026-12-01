@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pierogowy News - Świat Pierogów</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #202b3c;
+}
+
+header {
+    background: #172b45;
+    color: white;
+    padding: 28px 8%;
+}
+
+header h1 {
+    font-size: 34px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #f6c77c;
+    margin-top: 8px;
+}
+
+nav {
+    background: #243d5c;
+    padding: 16px 8%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f6c77c;
+}
+
+.ticker {
+    background: #d84b35;
+    color: white;
+    padding: 13px 8%;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.hero img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin: 15px 0;
+    color: #172b45;
+}
+
+.tag {
+    color: #d84b35;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+section {
+    margin-top: 40px;
+}
+
+.section-title {
+    border-left: 5px solid #d84b35;
+    padding-left: 13px;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #172b4510;
+}
+
+.card h3 {
+    color: #172b45;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.7;
+}
+
+.favorite {
+    background: #fff1df;
+    border: 2px solid #f6c77c;
+}
+
+.recipe {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    line-height: 1.9;
+}
+
+.recipe h3 {
+    color: #d84b35;
+    margin: 20px 0 8px;
+}
+
+ul, ol {
+    padding-left: 25px;
+}
+
+button {
+    background: #d84b35;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #ad3425;
+}
+
+footer {
+    background: #172b45;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 60px;
+}
+
+@media(max-width: 700px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥟 PIEROGOWY NEWS</h1>
+    <p>Najlepszy portal informacyjny o pierogach!</p>
+</header>
+
+<nav>
+    <a href="#glowna">Strona główna</a>
+    <a href="#wiadomosci">Wiadomości</a>
+    <a href="#ulubione">Moje ulubione</a>
+    <a href="#przepis">Przepis</a>
+    <a href="#ciekawostki">Ciekawostki</a>
+</nav>
+
+<div class="ticker">
+    🔴 PILNE: Pierogi z serem na słodko podbijają serca smakoszy!
+</div>
+
+<div class="container">
+
+<!-- STRONA GŁÓWNA -->
+
+<div class="hero" id="glowna">
+    <div>
+        <span class="tag">WIADOMOŚĆ DNIA</span>
+        <h2>Wielka miłość do pierogów!</h2>
+        <p>
+        Witamy w Pierogowy News! Znajdziesz tutaj
+        najważniejsze wiadomości, przepisy oraz
+        ciekawostki ze świata pierogów.
+        </p>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=800"
+    alt="Pyszne jedzenie">
+</div>
+
+<!-- WIADOMOŚCI -->
+
+<section id="wiadomosci">
+    <h2 class="section-title">📰 Najnowsze wiadomości</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🥟 Pierogi na słodko zdobywają popularność</h3>
+            <p>
+            Pierogi z serem, owocami i śmietaną
+            to prawdziwy hit wśród miłośników
+            słodkich smaków.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🏆 Pojedynek smaków</h3>
+            <p>
+            Pierogi ruskie czy pierogi z serem na słodko?
+            Każdy ma swojego faworyta!
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>👨‍🍳 Domowe gotowanie</h3>
+            <p>
+            Coraz więcej osób przygotowuje pierogi
+            samodzielnie w domu.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ULUBIONE -->
+
+<section id="ulubione">
+    <h2 class="section-title">❤️ Moje ulubione pierogi</h2>
+
+    <div class="card favorite">
+        <span class="tag">NUMER 1 W MOIM RANKINGU</span>
+        <h3>🥟 Pierogi z serem na słodko</h3>
+        <p>
+        To moje absolutnie ulubione pierogi!
+        Delikatne ciasto, słodki twaróg i pyszne
+        dodatki sprawiają, że smakują genialnie.
+        </p>
+
+        <p><b>Najlepsze dodatki:</b></p>
+        <ul>
+            <li>Śmietana</li>
+            <li>Cukier puder</li>
+            <li>Cukier waniliowy</li>
+            <li>Świeże owoce</li>
+        </ul>
+    </div>
+</section>
+
+<!-- PRZEPIS -->
+
+<section id="przepis">
+    <h2 class="section-title">👨‍🍳 Przepis krok po kroku</h2>
+
+    <div class="recipe">
+
+        <h3>Składniki na ciasto:</h3>
+        <ul>
+            <li>500 g mąki pszennej</li>
+            <li>250 ml ciepłej wody</li>
+            <li>1 łyżka oleju</li>
+            <li>Szczypta soli</li>
+        </ul>
+
+        <h3>Składniki na słodki farsz:</h3>
+        <ul>
+            <li>400 g twarogu</li>
+            <li>2-3 łyżki cukru</li>
+            <li>1 żółtko</li>
+            <li>Cukier waniliowy</li>
+        </ul>
+
+        <h3>Przygotowanie:</h3>
+        <ol>
+            <li>Wsyp mąkę do dużej miski.</li>
+            <li>Dodaj ciepłą wodę, olej i sól.</li>
+            <li>Wyrób ciasto, aż będzie miękkie i elastyczne.</li>
+            <li>Rozgnieć twaróg widelcem.</li>
+            <li>Dodaj cukier, żółtko i cukier waniliowy.</li>
+            <li>Wymieszaj wszystko na jednolitą masę.</li>
+            <li>Rozwałkuj ciasto na cienki placek.</li>
+            <li>Wytnij kółka przy pomocy szklanki.</li>
+            <li>Nałóż słodki farsz na środek każdego kółka.</li>
+            <li>Dokładnie zlep brzegi pierogów.</li>
+            <li>Gotuj w osolonej wodzie około 2-3 minuty
+            od wypłynięcia.</li>
+            <li>Wyjmij pierogi i dodaj śmietanę oraz cukier puder.</li>
+        </ol>
+
+        <h3>🎉 GOTOWE! SMACZNEGO!</h3>
+        <p>Najlepsze pierogi to oczywiście te z serem na słodko!</p>
+
+    </div>
+</section>
+
+<!-- CIEKAWOSTKI -->
+
+<section id="ciekawostki">
+    <h2 class="section-title">🤓 Ciekawostki o pierogach</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🥟 Różne smaki</h3>
+            <p>Pierogi mogą mieć farsz słodki lub wytrawny.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌍 Popularność</h3>
+            <p>Pierogi są znane i lubiane również poza Polską.</p>
+        </div>
+
+        <div class="card">
+            <h3>❤️ Tradycja</h3>
+            <p>Wiele rodzin ma własne, wyjątkowe przepisy.</p>
+        </div>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <h2>🥟 PIEROGOWY NEWS</h2>
+    <p>Portal dla prawdziwych miłośników pierogów.</p>
+    <p>© 2026 | Wszystkie pierogi zjedzone!</p>
+</footer>
+
+</body>
+</html>
