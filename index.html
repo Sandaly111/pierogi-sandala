@@ -307,19 +307,18 @@ footer {
     <p>© 2026 Wszystkie pierogi zjedzone!</p>
 </footer>
 
-<script>
+<script type="module">
 
-// GŁOSOWANIE
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-let votes = JSON.parse(
-    localStorage.getItem("pierogiVotes")
-) || {
-    ser: 0,
-    ruskie: 0,
-    mieso: 0,
-    jagody: 0,
-    kapusta: 0
-};
+// WSTAW SWOJE DANE Z SUPABASE
+const SUPABASE_URL = 'https://hcgfmifdsjyrjkwwrjwxj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_74yTyr31Mx6u1CTHkF6-Lw_7EZd9_jF';
+
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
 
 const names = {
     ser: "Pierogi z serem na słodko",
@@ -329,132 +328,274 @@ const names = {
     kapusta: "Pierogi z kapustą i grzybami"
 };
 
-function vote() {
-    const choice = document.getElementById("voteChoice").value;
+// LOGOWANIE UŻYTKOWNIKA
 
-    votes[choice]++;
+async function start() {
+    const { data: sessionData, error: sessionError } =
+        await db.auth.getSession();
 
-    localStorage.setItem(
-        "pierogiVotes",
-        JSON.stringify(votes)
-    );
+    if (sessionError) throw sessionError;
 
-    document.getElementById("voteMessage").textContent =
-        "Dziękujemy za oddanie głosu! ❤️";
+    if (!sessionData.session) {
+        const { data, error } =
+            await db.auth.signInAnonymously();
 
-    showResults();
+        if (error) throw error;
+
+        currentUser = data.user;
+    } else {
+        currentUser = sessionData.session.user;
+    }
+
+    await loadAll();
 }
 
-function showResults() {
-    const total = Object.values(votes).reduce(
-        (a, b) => a + b, 0
-    );
+// GŁOSOWANIE
 
+async function vote() {
+    const choice = document.getElementById("voteChoice").value;
+
+    const { error } = await db
+        .from("votes")
+        .insert({
+            user_id: currentUser.id,
+            choice: choice,
+            poll_id: "pierogi-2026"
+        });
+
+    const message = document.getElementById("voteMessage");
+
+    if (error) {
+        message.textContent =
+            error.code === "23505"
+            ? "Już oddano głos z tego konta!"
+            : "Nie udało się oddać głosu.";
+        return;
+    }
+
+    message.textContent = "Dziękujemy za głos! ❤️";
+
+    await showResults();
+}
+
+// RANKING
+
+async function showResults() {
+    const { data, error } = await db
+        .from("votes")
+        .select("choice")
+        .eq("poll_id", "pierogi-2026");
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    const counts = {
+        ser: 0,
+        ruskie: 0,
+        mieso: 0,
+        jagody: 0,
+        kapusta: 0
+    };
+
+    data.forEach(vote => counts[vote.choice]++);
+
+    const total = data.length;
     const results = document.getElementById("results");
-    results.innerHTML = "";
 
-    Object.keys(votes)
-        .sort((a, b) => votes[b] - votes[a])
+    results.replaceChildren();
+
+    Object.keys(counts)
+        .sort((a, b) => counts[b] - counts[a])
         .forEach(key => {
             const percent = total
-                ? Math.round(votes[key] / total * 100)
+                ? Math.round(counts[key] / total * 100)
                 : 0;
 
-            results.innerHTML += `
-                <div class="result">
-                    <b>${names[key]}</b>
-                    <p>${votes[key]} głosów (${percent}%)</p>
-                    <div class="bar">
-                        <div class="fill"
-                        style="width:${percent}%"></div>
-                    </div>
-                </div>
-            `;
+            const item = document.createElement("div");
+            item.className = "result";
+
+            const label = document.createElement("b");
+            label.textContent = names[key];
+
+            const info = document.createElement("p");
+            info.textContent =
+                `${counts[key]} głosów (${percent}%)`;
+
+            const bar = document.createElement("div");
+            bar.className = "bar";
+
+            const fill = document.createElement("div");
+            fill.className = "fill";
+            fill.style.width = percent + "%";
+
+            bar.appendChild(fill);
+            item.append(label, info, bar);
+            results.appendChild(item);
         });
 }
 
 // KOMENTARZE
 
-let comments = JSON.parse(
-    localStorage.getItem("pierogiComments")
-) || [];
+async function showComments() {
+    const { data, error } = await db
+        .from("comments")
+        .select("author_name, content, created_at")
+        .order("created_at", { ascending: false });
 
-function showComments() {
-    const list = document.getElementById("commentList");
-    list.innerHTML = "";
-
-    comments.forEach(comment => {
-        const div = document.createElement("div");
-        div.className = "news-item";
-
-        const title = document.createElement("b");
-        title.textContent = comment.name;
-
-        const content = document.createElement("p");
-        content.textContent = comment.text;
-
-        div.append(title, content);
-        list.appendChild(div);
-    });
-}
-
-function addComment() {
-    const name = document.getElementById("commentName").value.trim();
-    const text = document.getElementById("commentText").value.trim();
-
-    if (!name || !text) {
-        alert("Uzupełnij nazwę i komentarz!");
+    if (error) {
+        console.error(error);
         return;
     }
 
-    comments.push({name, text});
+    const list = document.getElementById("commentList");
+    list.replaceChildren();
 
-    localStorage.setItem(
-        "pierogiComments",
-        JSON.stringify(comments)
-    );
+    data.forEach(comment => {
+        const item = document.createElement("div");
+        item.className = "news-item";
+
+        const author = document.createElement("b");
+        author.textContent = comment.author_name;
+
+        const content = document.createElement("p");
+        content.textContent = comment.content;
+
+        item.append(author, content);
+        list.appendChild(item);
+    });
+}
+
+async function addComment() {
+    const name = document
+        .getElementById("commentName").value.trim();
+
+    const content = document
+        .getElementById("commentText").value.trim();
+
+    if (!name || !content) {
+        alert("Uzupełnij wszystkie pola!");
+        return;
+    }
+
+    if (name.length > 50 || content.length > 1000) {
+        alert("Przekroczono limit znaków!");
+        return;
+    }
+
+    const { error } = await db.from("comments").insert({
+        user_id: currentUser.id,
+        author_name: name,
+        content: content
+    });
+
+    if (error) {
+        alert("Nie udało się dodać komentarza.");
+        return;
+    }
 
     document.getElementById("commentName").value = "";
     document.getElementById("commentText").value = "";
 
-    showComments();
+    await showComments();
 }
 
-// DODAWANIE ARTYKUŁÓW
+// ARTYKUŁY
 
-function addArticle() {
-    const title = document.getElementById("articleTitle").value.trim();
-    const text = document.getElementById("articleText").value.trim();
+async function showArticles() {
+    const { data, error } = await db
+        .from("articles")
+        .select("title, content, created_at")
+        .order("created_at", { ascending: false });
 
-    if (!title || !text) {
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    const list = document.getElementById("newsList");
+    list.replaceChildren();
+
+    data.forEach(article => {
+        const item = document.createElement("div");
+        item.className = "card news-item";
+
+        const title = document.createElement("h3");
+        title.textContent = "📰 " + article.title;
+
+        const content = document.createElement("p");
+        content.textContent = article.content;
+
+        const date = document.createElement("small");
+        date.textContent = new Date(
+            article.created_at
+        ).toLocaleString("pl-PL");
+
+        item.append(title, content, date);
+        list.appendChild(item);
+    });
+}
+
+async function addArticle() {
+    const title = document
+        .getElementById("articleTitle").value.trim();
+
+    const content = document
+        .getElementById("articleText").value.trim();
+
+    if (!title || !content) {
         alert("Wpisz tytuł i treść artykułu!");
         return;
     }
 
-    const article = document.createElement("div");
-    article.className = "card news-item";
+    if (title.length > 150 || content.length > 10000) {
+        alert("Przekroczono limit znaków!");
+        return;
+    }
 
-    const heading = document.createElement("h3");
-    heading.textContent = title;
+    const { error } = await db.from("articles").insert({
+        user_id: currentUser.id,
+        title: title,
+        content: content
+    });
 
-    const paragraph = document.createElement("p");
-    paragraph.textContent = text;
-
-    article.append(heading, paragraph);
-
-    document.getElementById("newsList").prepend(article);
+    if (error) {
+        alert("Nie udało się opublikować artykułu.");
+        return;
+    }
 
     document.getElementById("articleTitle").value = "";
     document.getElementById("articleText").value = "";
 
     document.getElementById("articleMessage").textContent =
-        "Artykuł dodany do listy wiadomości! 🥟";
+        "Artykuł opublikowany! 🥟";
+
+    await showArticles();
 }
 
-// START
+// ODCZYT WSZYSTKICH DANYCH
 
-showResults();
-showComments();
+async function loadAll() {
+    await Promise.all([
+        showResults(),
+        showComments(),
+        showArticles()
+    ]);
+}
+
+// UDOSTĘPNIENIE FUNKCJI PRZYCISKOM HTML
+
+window.vote = vote;
+window.addComment = addComment;
+window.addArticle = addArticle;
+
+// START PORTALU
+
+start().catch(error => {
+    console.error(error);
+    alert("Nie udało się połączyć z bazą danych. Sprawdź konfigurację Supabase.");
+});
 
 </script>
 
